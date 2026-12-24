@@ -1,0 +1,117 @@
+
+<div class="dashboard">
+
+  <div class="welcome-section">
+    <div>
+      <span class="eyebrow">OVERVIEW / ADMIN</span>
+      <h1>Dashboard Overview</h1>
+      <p>Monitor your fleet performance and business operations.</p>
+    </div>
+
+    <div class="live-status">
+      <span class="pulse"></span>
+      System Operational
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-top">
+        <div class="stat-icon" [ngClass]="stat.color">
+          <i class="bi" [ngClass]="stat.icon"></i>
+        </div>
+        <span class="stat-change">{{ stat.change }}</span>
+      </div>
+
+      <h2>{{ stat.value }}</h2>
+      <p>{{ stat.title }}</p>
+    </div>
+
+  </div>
+
+  <!-- Analytics -->
+  <div class="analytics-grid">
+
+    <div class="panel expense-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Expense Analytics</h3>
+          <p>Monthly expense overview</p>
+        </div>
+        <span class="panel-tag">2026</span>
+      </div>
+
+      <div class="chart">
+        <div class="chart-column" *ngFor="let item of monthlyExpenses">
+          <div class="bar-wrapper">
+            <div class="bar" [style.height.%]="item.amount"></div>
+          </div>
+          <span>{{ item.month }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel status-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Vehicle Status</h3>
+          <p>Fleet availability</p>
+        </div>
+      </div>
+
+      <div class="status-list">
+        <div class="status-item" *ngFor="let item of vehicleStatus">
+          <div class="status-info">
+            <span>{{ item.name }}</span>
+            <strong>{{ item.count }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [ngClass]="item.color"
+              [style.width.%]="item.percentage">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-vehicles">
+        <span>Total Fleet</span>
+        <strong>128 Vehicles</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Activities -->
+  <div class="panel activity-panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Recent Activities</h3>
+        <p>Latest fleet management updates</p>
+      </div>
+      <span class="panel-tag">ACTIVITY LOG</span>
+    </div>
+
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of activities">
+
+        <div class="activity-icon">
+          <i class="bi" [ngClass]="activity.icon"></i>
+        </div>
+
+        <div class="activity-details">
+          <strong>{{ activity.title }}</strong>
+          <span>{{ activity.description }}</span>
+        </div>
+
+        <small>{{ activity.time }}</small>
+
+      </div>
+    </div>
+  </div>
+
+</div>

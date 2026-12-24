@@ -1,0 +1,233 @@
+
+<div class="register-page">
+  <div class="bg-glow glow-one"></div>
+  <div class="bg-glow glow-two"></div>
+
+  <div class="register-container">
+
+    <!-- LEFT BRAND SECTION -->
+    <div class="brand-section">
+      <div class="brand-logo">
+        <div class="logo-icon">
+          <i class="bi bi-cpu"></i>
+        </div>
+        <span>auto<span class="highlight">Track</span></span>
+      </div>
+
+      <div class="brand-content">
+        <span class="eyebrow">
+          <i class="bi bi-stars"></i>
+          SMART VEHICLE MANAGEMENT
+        </span>
+
+        <h1>
+          Every Vehicle.<br />
+          <span>One Platform.</span>
+        </h1>
+
+        <p>
+          Join the next generation of intelligent vehicle
+          management. Monitor, manage and control your
+          entire fleet from one powerful platform.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature">
+            <i class="bi bi-truck-front"></i>
+            <span>Complete Fleet Management</span>
+          </div>
+          <div class="feature">
+            <i class="bi bi-activity"></i>
+            <span>Real-time Vehicle Monitoring</span>
+          </div>
+          <div class="feature">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Smart Analytics & Reports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        <span>POWERED BY INTELLIGENCE</span>
+        <span class="online-dot"></span>
+        <span>AI SYSTEM ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- RIGHT REGISTER SECTION -->
+    <div class="form-section">
+      <div class="register-card">
+
+        <div class="card-top">
+          <div class="welcome-icon">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <span class="secure-label">
+            <i class="bi bi-shield-check"></i>
+            SECURE REGISTRATION
+          </span>
+        </div>
+
+        <h2>Create Account</h2>
+        <p class="subtitle">
+          Register to start managing your fleet.
+        </p>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <div class="input-box">
+              <i class="bi bi-person"></i>
+              <input
+                type="text"
+                name="fullName"
+                [(ngModel)]="registerData.fullName"
+                placeholder="Enter your full name"
+                required
+                minlength="3"
+                autocomplete="name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <div class="input-box">
+              <i class="bi bi-envelope"></i>
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="registerData.email"
+                placeholder="name@example.com"
+                required
+                email
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>PHONE NUMBER</label>
+              <div class="input-box">
+                <i class="bi bi-telephone"></i>
+                <input
+                  type="tel"
+                  name="phone"
+                  [(ngModel)]="registerData.phone"
+                  placeholder="Phone number"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ACCOUNT ROLE</label>
+              <div class="input-box select-box">
+                <i class="bi bi-person-badge"></i>
+                <select
+                  name="role"
+                  [(ngModel)]="registerData.role"
+                  required
+                >
+                  <option value="" disabled>Select role</option>
+                  <option value="OWNER">Owner</option>
+                  <option value="ADMIN">Admin</option>
+                  <option value="MANAGER">Manager</option>
+                  <option value="OPERATOR">Operator</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <div class="input-box">
+              <i class="bi bi-lock"></i>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="registerData.password"
+                placeholder="Create a strong password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                (click)="showPassword = !showPassword"
+                aria-label="Toggle password visibility"
+              >
+                <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>CONFIRM PASSWORD</label>
+            <div class="input-box">
+              <i class="bi bi-shield-lock"></i>
+              <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="registerData.confirmPassword"
+                placeholder="Confirm your password"
+                required
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                (click)="showConfirmPassword = !showConfirmPassword"
+                aria-label="Toggle confirm password visibility"
+              >
+                <i [class]="showConfirmPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="terms-row">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              [(ngModel)]="acceptedTerms"
+              required
+            />
+            <label for="terms">
+              I agree to the <a href="#">Terms & Conditions</a>
+              and <a href="#">Privacy Policy</a>.
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            class="register-btn"
+            [disabled]="registerForm.invalid || isLoading"
+          >
+            <span>{{ isLoading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT' }}</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+        </form>
+
+        <div class="login-link">
+          Already have an account?
+          <a routerLink="/login">Sign In</a>
+        </div>
+
+        <div class="card-footer">
+          <i class="bi bi-shield-lock-fill"></i>
+          Your information is protected with secure authentication.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
