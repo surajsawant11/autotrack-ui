@@ -1,13 +1,22 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-customer-layout',
   standalone: true,
-  imports: [RouterOutlet],
-  template: `
-    <h2>AutoTrack Customer Panel</h2>
-    <router-outlet />
-  `
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './customer-layout.html',
+  styleUrl: './customer-layout.scss'
 })
-export class CustomerLayout {}
+export class CustomerLayout {
+
+  customerName = sessionStorage.getItem('name') || 'Customer';
+
+  constructor(private router: Router) {}
+
+  logout(): void {
+    sessionStorage.clear();
+    this.router.navigate(['/login']);
+  }
+}

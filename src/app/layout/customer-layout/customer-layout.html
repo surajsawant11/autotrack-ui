@@ -1,1 +1,105 @@
-<p>customer-layout works!</p>
+<div class="customer-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="bi bi-truck-front-fill"></i>
+      </div>
+
+      <div>
+        <h2>autoTrack</h2>
+        <span>Every Vehicle. One Platform.</span>
+      </div>
+    </div>
+
+    <div class="menu-label">CUSTOMER WORKSPACE</div>
+
+    <nav class="nav-menu">
+
+      <a routerLink="/customer/dashboard"
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/customer/vehicles"
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="bi bi-truck"></i>
+        <span>My Vehicles</span>
+      </a>
+
+      <a routerLink="/customer/expenses"
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="bi bi-wallet2"></i>
+        <span>Expenses</span>
+      </a>
+
+      <a routerLink="/customer/reports"
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Reports</span>
+      </a>
+
+      <a routerLink="/customer/profile"
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="bi bi-person-circle"></i>
+        <span>My Profile</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="ai-status">
+        <span class="status-dot"></span>
+        AI Monitoring Active
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        <i class="bi bi-box-arrow-left"></i>
+        Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <h3>Customer Workspace</h3>
+        <p>Manage your vehicles and track performance.</p>
+      </div>
+
+      <div class="profile-section">
+        <div class="notification-icon">
+          <i class="bi bi-bell"></i>
+        </div>
+
+        <div class="profile-avatar">
+          {{ customerName.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="profile-info">
+          <strong>{{ customerName }}</strong>
+          <span>Customer Account</span>
+        </div>
+      </div>
+
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>

@@ -84,6 +84,7 @@ email: any;
         sessionStorage.setItem('email', data?.email);
         sessionStorage.setItem('name', data?.name);
         sessionStorage.setItem('role', data?.role);
+        this.authService.startTokenTimer();
 
         this.notificationService.showSuccess('Login successful');
         const role = data.role.toUpperCase();

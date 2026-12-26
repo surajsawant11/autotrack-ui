@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 
 export const routes: Routes = [
@@ -33,6 +34,7 @@ export const routes: Routes = [
   // Admin routes
   {
     path: 'admin',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./layout/admin-layout/admin-layout')
         .then(m => m.AdminLayout),
@@ -67,6 +69,7 @@ export const routes: Routes = [
   // Customer routes
   {
     path: 'customer',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./layout/customer-layout/customer-layout')
         .then(m => m.CustomerLayout),
